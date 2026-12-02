@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1245">
+<title>وحدات للإيجار</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#1b1245;color:#fff;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:14px 14px 6px;position:sticky;top:0;background:#1b1245;z-index:5}
+.top h1{margin:0;font-size:19px;flex:1}
+.back{border:0;background:#2b1f6b;color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px}
+main{max-width:520px;margin:auto;padding:6px 14px 40px}
+.hero{background:linear-gradient(135deg,#7c4dff,#4b2fd1);border-radius:20px;padding:18px;margin:8px 0 16px}
+.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;color:#e3dcff;font-size:14px;line-height:1.7}
+.areas{display:grid;gap:12px}
+.area{border:0;text-align:right;color:#fff;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;font-family:inherit;background:#2b1f6b}
+.area .ic{font-size:38px;background:#ffffff1f;border-radius:16px;width:68px;height:68px;display:flex;align-items:center;justify-content:center}
+.area b{font-size:19px;display:block}.area span{font-size:13px;color:#c9bff5}
+.area .ar{margin-right:auto;font-size:22px;color:#ffd166}
+.chips{display:flex;gap:8px;margin:6px 0 12px;overflow-x:auto}
+.chip{border:0;border-radius:20px;padding:8px 14px;background:#2b1f6b;color:#c9bff5;font:inherit;font-size:13px;white-space:nowrap}
+.chip.on{background:#ffd166;color:#1b1245;font-weight:bold}
+.card{background:#fff;color:#1b1245;border-radius:20px;overflow:hidden;margin-bottom:14px;display:block;width:100%;border:0;text-align:right;font-family:inherit;padding:0}
+.art{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.art.big{height:230px;font-size:96px}
+.tag{position:absolute;top:10px;right:10px;background:#ffffffd9;color:#1b1245;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:bold}
+.cb{padding:12px 14px}.cb b{font-size:17px;display:block}
+.price{color:#6a3df0;font-weight:bold;font-size:18px;margin:4px 0}.price small{font-weight:normal;color:#7a7399;font-size:12px}
+.sp{display:flex;gap:12px;color:#5b5486;font-size:13px;flex-wrap:wrap}
+.det{background:#fff;color:#1b1245;border-radius:20px;padding:16px;margin-top:12px}
+.det h2{margin:0 0 4px;font-size:21px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.g{background:#f1edff;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:#5b5486}.g b{display:block;font-size:16px;color:#1b1245;margin-top:2px}
+.det p{line-height:1.9;font-size:15px;color:#3a3463}
+ul{padding:0 18px 0 0;line-height:2;color:#3a3463;font-size:15px}
+.wa{position:sticky;bottom:12px;display:block;text-align:center;text-decoration:none;background:#25d366;color:#fff;font-weight:bold;font-size:18px;padding:15px;border-radius:16px;margin-top:14px;box-shadow:0 4px 14px #0007}
+.empty{text-align:center;color:#c9bff5;padding:30px}
+.note{text-align:center;color:#8f84c9;font-size:12px;margin-top:18px}
+</style></head><body>
+<div class="top"><button class="back" id="back" style="display:none">→</button><h1 id="ttl">وحدات للإيجار</h1></div>
+<main id="app"></main>
+<script>
+const PH='201133846990';
+const A={
+ sokhna:{n:'العين السخنة',ic:'🏖️',d:'شاليهات وشقق على البحر واللاجون'},
+ tagamoa:{n:'التجمع الخامس',ic:'🏙️',d:'شقق وفيلل في قلب القاهرة الجديدة'},
+ capital:{n:'العاصمة الإدارية',ic:'🏢',d:'شقق حديثة وأبراج قريبة من الحي الحكومي'}};
+const U=[
+{id:1,a:'sokhna',t:'شاليه على لاجون - أزها السخنة',ty:'شاليه',p:'4,500',per:'ج.م / ليلة',m:'2 ليلة حد أدنى',b:2,h:2,s:90,fl:'أرضي',f:1,c:['#2fa4ff','#1b5fd1'],e:'🏡',ft:['جاردن خاص 56 م²','ريسبشن بيفتح على الجاردن','مطبخ مفتوح','تشطيب كامل','قريب من اللاجونز والممشى الأخضر'],d:'شاليه دور أرضي في أزها السخنة، غرفتين نوم وحمامين، ريسبشن واسع بيطل على جاردن خاص. مناسب لعيلة أو شلة أصحاب.'},
+{id:2,a:'sokhna',t:'شاليه بحري - ريفيرا',ty:'شاليه',p:'3,200',per:'ج.م / ليلة',m:'ليلتين حد أدنى',b:2,h:1,s:75,fl:'ثاني',f:1,c:['#26c6da','#0277bd'],e:'🌊',ft:['فيو بحر مباشر','تكييفات في كل الغرف','بلكونة كبيرة','حمام سباحة مشترك'],d:'شاليه بإطلالة مباشرة على البحر، مفروش بالكامل وجاهز للسكن. (بيانات تجريبية)'},
+{id:3,a:'sokhna',t:'استوديو مفروش - بورتو السخنة',ty:'استوديو',p:'1,800',per:'ج.م / ليلة',m:'ليلة واحدة',b:1,h:1,s:45,fl:'أول',f:1,c:['#5c6bc0','#283593'],e:'🛏️',ft:['مناسب لفردين','مطبخ صغير','قريب من الشاطئ'],d:'استوديو صغير مرتب ومناسب لأجازة قصيرة. (بيانات تجريبية)'},
+{id:4,a:'tagamoa',t:'شقة في الحي الثالث',ty:'شقة',p:'18,000',per:'ج.م / شهر',m:'عقد سنة',b:3,h:2,s:160,fl:'رابع',f:0,c:['#ab47bc','#6a1b9a'],e:'🏠',ft:['فيو جاردن','أسانسير وجراج','قريبة من الجامعة الأمريكية','تشطيب سوبر لوكس'],d:'شقة واسعة في هدوء الحي الثالث، 3 غرف نوم وريسبشن كبير. (بيانات تجريبية)'},
+{id:5,a:'tagamoa',t:'شقة مفروشة - النرجس',ty:'شقة',p:'25,000',per:'ج.م / شهر',m:'عقد 6 شهور',b:2,h:2,s:120,fl:'ثالث',f:1,c:['#ec407a','#ad1457'],e:'🛋️',ft:['مفروشة بالكامل','أجهزة كهربائية','أمن 24 ساعة'],d:'شقة مفروشة فرش حديث وجاهزة للسكن فورًا. (بيانات تجريبية)'},
+{id:6,a:'tagamoa',t:'دوبلكس بجاردن - اللوتس',ty:'دوبلكس',p:'35,000',per:'ج.م / شهر',m:'عقد سنة',b:4,h:3,s:240,fl:'أرضي + أول',f:0,c:['#7e57c2','#4527a0'],e:'🌿',ft:['جاردن خاص','4 غرف نوم','مكان لعربيتين'],d:'دوبلكس واسع مناسب لعيلة كبيرة. (بيانات تجريبية)'},
+{id:7,a:'capital',t:'شقة في الحي السكني R7',ty:'شقة',p:'14,000',per:'ج.م / شهر',m:'عقد سنة',b:2,h:2,s:110,fl:'خامس',f:0,c:['#29b6f6','#0277bd'],e:'🏢',ft:['كمبوند متكامل الخدمات','جراج','تشطيب كامل'],d:'شقة حديثة قريبة من الأبراج والحي الحكومي. (بيانات تجريبية)'},
+{id:8,a:'capital',t:'استوديو مفروش - الأبراج',ty:'استوديو',p:'12,000',per:'ج.م / شهر',m:'عقد 6 شهور',b:1,h:1,s:55,fl:'عاشر',f:1,c:['#26a69a','#00695c'],e:'🌆',ft:['مفروش بالكامل','قريب من الحي الحكومي','مناسب لموظف أو موظفة'],d:'استوديو مفروش في برج حديث. (بيانات تجريبية)'},
+{id:9,a:'capital',t:'شقة 3 غرف - جاردن سيتي الجديدة',ty:'شقة',p:'22,000',per:'ج.م / شهر',m:'عقد سنة',b:3,h:2,s:150,fl:'سابع',f:1,c:['#ff7043','#d84315'],e:'✨',ft:['مفروشة','بلكونتين','حمام سباحة بالكمبوند'],d:'شقة واسعة ومفروشة في كمبوند هادي. (بيانات تجريبية)'}];
+const app=document.getElementById('app'),ttl=document.getElementById('ttl'),bk=document.getElementById('back');
+let flt='all';
+const bg=u=>`background:linear-gradient(135deg,${u.c[0]},${u.c[1]})`;
+function card(u){return `<button class="card" data-u="${u.id}"><div class="art" style="${bg(u)}">${u.e}<span class="tag">${u.ty}${u.f?' • مفروش':''}</span></div><div class="cb"><b>${u.t}</b><div class="price">${u.p} <small>${u.per}</small></div><div class="sp"><span>🛏 ${u.b} غرف</span><span>🚿 ${u.h} حمام</span><span>📐 ${u.s} م²</span></div></div></button>`}
+function route(){
+ const h=location.hash.replace('#/','').split('/');window.scrollTo(0,0);
+ if(h[0]=='area'&&A[h[1]]){const a=A[h[1]];ttl.textContent=a.n;bk.style.display='block';
+  let L=U.filter(u=>u.a==h[1]);if(flt=='f')L=L.filter(u=>u.f);if(flt=='n')L=L.filter(u=>!u.f);
+  app.innerHTML=`<div class="chips"><button class="chip ${flt=='all'?'on':''}" data-f="all">الكل</button><button class="chip ${flt=='f'?'on':''}" data-f="f">مفروش</button><button class="chip ${flt=='n'?'on':''}" data-f="n">غير مفروش</button></div>`+(L.length?L.map(card).join(''):'<div class="empty">مفيش وحدات بالشكل ده دلوقتي</div>');return}
+ if(h[0]=='unit'){const u=U.find(x=>x.id==h[1]);if(u){ttl.textContent='تفاصيل الوحدة';bk.style.display='block';
+  const msg=encodeURIComponent(`مرحبًا، أنا مهتم بالوحدة: ${u.t} (${u.p} ${u.per}). ممكن تفاصيل أكتر؟`);
+  app.innerHTML=`<div class="art big" style="${bg(u)};border-radius:20px">${u.e}<span class="tag">${u.ty}${u.f?' • مفروش':''}</span></div>
+  <div class="det"><h2>${u.t}</h2><div class="price" style="font-size:22px">${u.p} <small>${u.per}</small></div><div style="font-size:13px;color:#7a7399">📍 ${A[u.a].n} • ${u.m}</div>
+  <div class="grid"><div class="g">غرف النوم<b>${u.b}</b></div><div class="g">الحمامات<b>${u.h}</b></div><div class="g">المساحة<b>${u.s} م²</b></div><div class="g">الدور<b>${u.fl}</b></div><div class="g">النوع<b>${u.ty}</b></div><div class="g">الفرش<b>${u.f?'مفروش':'بدون'}</b></div></div>
+  <p>${u.d}</p><b>المميزات</b><ul>${u.ft.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <a class="wa" href="https://wa.me/${PH}?text=${msg}">💬 كلمنا على واتساب</a>`;return}}
+ ttl.textContent='وحدات للإيجار';bk.style.display='none';
+ app.innerHTML=`<div class="hero"><h2>دوّر على وحدتك 🔑</h2><p>اختار المنطقة وشوف الوحدات المتاحة للإيجار، وكلمنا واتساب على طول.</p></div><div class="areas">`+Object.keys(A).map(k=>`<button class="area" data-a="${k}"><div class="ic">${A[k].ic}</div><div><b>${A[k].n}</b><span>${A[k].d} • ${U.filter(u=>u.a==k).length} وحدات</span></div><span class="ar">‹</span></button>`).join('')+`</div><div class="note">الوحدات والأسعار تجريبية للعرض فقط</div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-u],[data-f]');if(!t)return;
+ if(t.dataset.a){flt='all';location.hash='#/area/'+t.dataset.a}
+ else if(t.dataset.u)location.hash='#/unit/'+t.dataset.u;
+ else{flt=t.dataset.f;route()}});
+bk.onclick=()=>{const h=location.hash.split('/');if(h[1]=='unit'){const u=U.find(x=>x.id==h[2]);location.hash='#/area/'+u.a}else location.hash='#/'};
+window.onhashchange=route;route();
+</script></body></html>
