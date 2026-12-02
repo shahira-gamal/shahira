@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدير البيزنس</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#1b1245;color:#fff;min-height:100vh}
+header{padding:18px 16px 8px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#c9bff5;font-size:14px}
+main{max-width:520px;margin:auto;padding:8px 12px 90px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sc{background:#2b1f6b;border-radius:16px;padding:12px}
+.sc small{color:#c9bff5;font-size:13px}.sc b{display:block;font-size:22px;margin-top:4px}
+.sc.red b{color:#ff8fa3}.sc.yel b{color:#ffd166}.sc.grn b{color:#7ee0a9}.sc.pur b{color:#c7b6ff}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+.tab{flex:1;white-space:nowrap;padding:10px 8px;border:0;border-radius:12px;background:#2b1f6b;color:#c9bff5;font:inherit;font-size:14px}
+.tab.on{background:#7c4dff;color:#fff;font-weight:bold}
+.card{background:#fff;color:#1b1245;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card .t{flex:1}.card .t b{display:block;font-size:16px}.card .t span{font-size:13px;color:#6b6396}
+.amt{font-weight:bold;font-size:16px;color:#b0003a}
+.chip{border:0;border-radius:20px;padding:6px 12px;font:inherit;font-size:12px;font-weight:bold;background:#ffe0e6;color:#b0003a}
+.chip.ok{background:#d7f7e6;color:#0b7a43}.chip.wait{background:#fff0c9;color:#8a5a00}
+.x{border:0;background:none;color:#b3aad6;font-size:20px}
+.empty{text-align:center;color:#c9bff5;padding:30px}
+.fab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffd166;color:#1b1245;border:0;border-radius:30px;padding:14px 30px;font:inherit;font-size:17px;font-weight:bold;box-shadow:0 4px 14px #0006}
+dialog{border:0;border-radius:18px;padding:16px;width:92%;max-width:440px;background:#fff;color:#1b1245;direction:rtl}
+dialog::backdrop{background:#000a}
+label{display:block;font-size:14px;margin:10px 0 4px;font-weight:bold}
+input{width:100%;padding:11px;border:1px solid #cfc7ee;border-radius:10px;font-size:16px;font-family:inherit}
+.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1;padding:12px;border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:bold;background:#7c4dff;color:#fff}
+.btns button.c{background:#e6e1f7;color:#1b1245}
+.foot{text-align:center;color:#8f84c9;font-size:12px;margin-top:20px}.foot a{color:#c7b6ff}
+</style></head><body>
+<header><h1>📊 مدير البيزنس</h1><p>كل شغلك في مكان واحد: الفلوس، الحجوزات، المتابعات</p></header>
+<main>
+<div class="sum">
+<div class="sc red"><small>عمولات / فواتير مستحقة</small><b id="s1">0</b></div>
+<div class="sc yel"><small>حجوزات مستنية تأكيد</small><b id="s2">0</b></div>
+<div class="sc pur"><small>عملاء محتاجين متابعة</small><b id="s3">0</b></div>
+<div class="sc grn"><small>مصاريف الشهر</small><b id="s4">0</b></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div class="foot">البيانات محفوظة على تليفونك بس. <a href="#" id="reset">مسح كل البيانات</a></div>
+</main>
+<button class="fab" id="add">+ إضافة</button>
+<dialog id="dlg"><form method="dialog" id="f">
+<b id="dt" style="font-size:18px"></b>
+<label>العنوان</label><input id="i1" required>
+<label id="l2">العميل / الشركة</label><input id="i2">
+<label id="l3">المبلغ (ج.م)</label><input id="i3" type="number" inputmode="numeric">
+<div class="btns"><button type="button" class="c" id="cn">إلغاء</button><button id="ok">حفظ</button></div>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const T={inv:{n:'💰 فواتير وعمولات',t:'فاتورة / عمولة جديدة',a:'مستحقة',b:'تم التحصيل',p:'مثال: عمولة وحدة أزها',w:'اسم العميل / المطور'},
+ord:{n:'📋 حجوزات',t:'حجز جديد',a:'مستني التأكيد',b:'تم التأكيد',p:'مثال: حجز شاليه #1043',w:'اسم العميل'},
+fu:{n:'📞 متابعات',t:'متابعة عميل',a:'لسه',b:'تمت',p:'مثال: العميل سأل عن الأقساط',w:'اسم العميل / رقمه'},
+exp:{n:'🧾 مصاريف',t:'مصروف جديد',p:'مثال: مواصلات معاينة',w:'ملاحظة'}};
+let db=JSON.parse(localStorage.getItem('bm')||'null');
+if(!db){db=[
+{id:1,k:'inv',t:'عمولة وحدة أزها السخنة',w:'مطور مدار',m:2400,done:0},
+{id:2,k:'inv',t:'عمولة شقة التجمع',w:'أ. محمود',m:5000,done:1},
+{id:3,k:'ord',t:'حجز شاليه #1043',w:'أ. سارة',m:0,done:0},
+{id:4,k:'fu',t:'العميل بيسأل: فين العقد؟',w:'أ. أحمد 0100xxxxxxx',m:0,done:0},
+{id:5,k:'exp',t:'مواصلات معاينة',w:'',m:1200,done:0}];save()}
+let tab='inv';
+function save(){localStorage.setItem('bm',JSON.stringify(db))}
+const f=n=>Number(n||0).toLocaleString('ar-EG');
+function render(){
+ $('s1').textContent=f(db.filter(x=>x.k=='inv'&&!x.done).reduce((a,x)=>a+x.m,0))+' ج.م';
+ $('s2').textContent=f(db.filter(x=>x.k=='ord'&&!x.done).length);
+ $('s3').textContent=f(db.filter(x=>x.k=='fu'&&!x.done).length);
+ $('s4').textContent=f(db.filter(x=>x.k=='exp').reduce((a,x)=>a+x.m,0))+' ج.م';
+ $('tabs').innerHTML=Object.keys(T).map(k=>`<button class="tab ${k==tab?'on':''}" data-k="${k}">${T[k].n}</button>`).join('');
+ const L=db.filter(x=>x.k==tab).reverse();
+ $('list').innerHTML=L.length?L.map(x=>`<div class="card"><div class="t"><b>${esc(x.t)}</b><span>${esc(x.w)}</span></div>${x.m?`<span class="amt">${f(x.m)} ج.م</span>`:''}${tab!='exp'?`<button class="chip ${x.done?'ok':(tab=='ord'||tab=='fu'?'wait':'')}" data-d="${x.id}">${x.done?T[tab].b:T[tab].a}</button>`:''}<button class="x" data-x="${x.id}">×</button></div>`).join(''):'<div class="empty">مفيش حاجة هنا لسه. دوسي "+ إضافة"</div>';
+}
+function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.k){tab=t.dataset.k;render()}
+ if(t.dataset.d){const x=db.find(y=>y.id==t.dataset.d);x.done=x.done?0:1;save();render()}
+ if(t.dataset.x){if(confirm('تمسحي؟')){db=db.filter(y=>y.id!=t.dataset.x);save();render()}}
+});
+$('add').onclick=()=>{$('dt').textContent=T[tab].t;$('i1').placeholder=T[tab].p;$('l2').textContent=T[tab].w;$('l3').style.display=$('i3').style.display=tab=='fu'||tab=='ord'?'none':'block';$('f').reset();$('dlg').showModal()};
+$('cn').onclick=()=>$('dlg').close();
+$('f').onsubmit=()=>{db.push({id:Date.now(),k:tab,t:$('i1').value,w:$('i2').value,m:+$('i3').value||0,done:0});save();render()};
+$('reset').onclick=e=>{e.preventDefault();if(confirm('مسح كل البيانات؟')){db=[];save();render()}};
+render();
+</script></body></html>
