@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
 .fix{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -3px 12px rgba(0,0,0,.12);z-index:30}
 .fix a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:14px;font-size:18px}
 .f1{background:#25d366;color:#fff}.f2{background:#0b2a6b;color:#ffd21f;flex:.6!important}
-.empty{text-align:center;padding:40px 20px;color:#51618a;font-weight:700}
+.ap{display:flex;gap:8px;padding:12px;background:#fff}.apb{flex:1;background:#ffd21f;color:#0b2a6b;border:0;border-radius:14px;padding:15px;font-size:19px;font-weight:900}.apx{background:#0b2a6b;color:#ffd21f;border:0;border-radius:14px;width:54px;font-size:20px;font-weight:900}.apl{background:#fff;padding:0 12px 12px;border-bottom:1px solid #e1e6f2}.api{display:flex;justify-content:space-between;width:100%;background:#f4f6fb;border:0;border-radius:12px;padding:14px;margin-top:6px;font-size:18px;font-weight:700;color:#0b2a6b}.api.on{background:#0b2a6b;color:#ffd21f}.api b{opacity:.8}.empty{text-align:center;padding:40px 20px;color:#51618a;font-weight:700}
 </style></head><body>
 <div class="top"><button class="bk" id="bk" style="display:none">→</button><span class="logo">KING</span><span class="tag">إيجارات</span></div>
 <div id="app"></div>
@@ -87,14 +87,17 @@ function card(u,i){
 function home(){
  const L=U.map((u,i)=>[u,i]).filter(x=>ok(x[0])).sort((a,b)=>(b[0].ph.length>0)-(a[0].ph.length>0));
  const act=Object.entries(F).some(e=>e[1]);
- app.innerHTML='<div class="hero"><h2>دوري على وحدتك للإيجار</h2><div class="sb"><input id="q" placeholder="ابحثي بالكمبوند أو المنطقة أو الكود" value="'+F.q.replace(/"/g,'&quot;')+'"><span>بحث</span></div></div><div class="fl"><button class="ch tg" id="tg">'+(fo?'اخفاء الفلاتر ▲':'فلتر ▼')+'</button>'+(fo?chips('المنطقة','area',['',...uniq('area')].map(a=>[a,a||'الكل']))+chips('النوع','type',['',...uniq('type')].map(a=>[a,a||'الكل']))+chips('الغرف','beds',BD)+chips('السعر','price',PR)+chips('الفرش','fin',['',...uniq('fin')].map(a=>[a,a||'الكل'])):'')+'</div><div class="bar"><b>'+L.length+' وحدة للإيجار</b>'+(act?'<button class="rs" id="rs">مسح الفلاتر</button>':'')+'</div><div class="grid">'+(L.length?L.map(x=>card(x[0],x[1])).join(''):'<div class="empty">مفيش وحدات بالمواصفات دي</div>')+'</div>';
+ app.innerHTML='<div class="ap"><button class="apb" id="apb">'+(F.area?'المنطقة: '+F.area:'اختاري المنطقة')+' '+(ao?'▲':'▼')+'</button>'+(F.area?'<button class="apx" id="apx">✕</button>':'')+'</div>'+(ao?'<div class="apl">'+[['','كل المناطق',U.length],...uniq('area').map(a=>[a,a,U.filter(u=>u.area==a).length])].map(r=>'<button class="api'+(F.area==r[0]?' on':'')+'" data-a="'+r[0]+'"><span>'+r[1]+'</span><b>'+r[2]+'</b></button>').join('')+'</div>':'')+'<div class="hero"><h2>دوري على وحدتك للإيجار</h2><div class="sb"><input id="q" placeholder="ابحثي بالكمبوند أو المنطقة أو الكود" value="'+F.q.replace(/"/g,'&quot;')+'"><span>بحث</span></div></div><div class="fl"><button class="ch tg" id="tg">'+(fo?'اخفاء الفلاتر ▲':'فلتر ▼')+'</button>'+(fo?chips('النوع','type',['',...uniq('type')].map(a=>[a,a||'الكل']))+chips('الغرف','beds',BD)+chips('السعر','price',PR)+chips('الفرش','fin',['',...uniq('fin')].map(a=>[a,a||'الكل'])):'')+'</div><div class="bar"><b>'+L.length+' وحدة للإيجار</b>'+(act?'<button class="rs" id="rs">مسح الفلاتر</button>':'')+'</div><div class="grid">'+(L.length?L.map(x=>card(x[0],x[1])).join(''):'<div class="empty">مفيش وحدات بالمواصفات دي</div>')+'</div>';
  bk.style.display='none';
  tg.onclick=()=>{fo=!fo;home()};
+ apb.onclick=()=>{ao=!ao;home()};
+ if(window.apx)apx.onclick=()=>{F.area='';ao=false;home()};
+ app.querySelectorAll('.api').forEach(b=>b.onclick=()=>{F.area=b.dataset.a;ao=false;scrollTo(0,0);home()});
  q.oninput=e=>{F.q=e.target.value;const p=e.target.selectionStart;home();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
  if(window.rs)rs.onclick=()=>{for(const k in F)F[k]='';home()};
  app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.v;const y=scrollY;home();scrollTo(0,y)});
  app.querySelectorAll('.card').forEach(c=>c.onclick=()=>{location.hash='#/u/'+U[c.dataset.i].code})}
-let gi=0,fo=false;
+let gi=0,fo=false,ao=true;
 function detail(code){
  const u=U.find(x=>x.code==code);if(!u){location.hash='';return}
  const wa='https://wa.me/'+WA+'?text='+encodeURIComponent('مهتم بـ'+u.type+' للإيجار في '+u.compAr+' ('+u.size+' م²) كود '+u.code);
@@ -111,4 +114,3 @@ function route(){const h=location.hash.split('/');if(h[1]=='u'){gi=0;scrollTo(0,
 bk.onclick=()=>{location.hash=''};
 addEventListener('hashchange',route);route();
 </script></body></html>
-<!-- v2 -->
