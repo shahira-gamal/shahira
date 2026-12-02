@@ -1,43 +1,58 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b1245">
+<meta name="theme-color" content="#140d38">
 <title>وحدات للإيجار</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#1b1245;color:#fff;min-height:100vh}
-.top{display:flex;align-items:center;gap:10px;padding:14px 14px 6px;position:sticky;top:0;background:#1b1245;z-index:5}
-.top h1{margin:0;font-size:19px;flex:1}
-.back{border:0;background:#2b1f6b;color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px}
-main{max-width:520px;margin:auto;padding:6px 14px 40px}
-.hero{background:linear-gradient(135deg,#7c4dff,#4b2fd1);border-radius:20px;padding:18px;margin:8px 0 16px}
-.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;color:#e3dcff;font-size:14px;line-height:1.7}
-.areas{display:grid;gap:12px}
-.area{border:0;text-align:right;color:#fff;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;font-family:inherit;background:#2b1f6b}
-.area .ic{font-size:38px;background:#ffffff1f;border-radius:16px;width:68px;height:68px;display:flex;align-items:center;justify-content:center}
-.area b{font-size:19px;display:block}.area span{font-size:13px;color:#c9bff5}
-.area .ar{margin-right:auto;font-size:22px;color:#ffd166}
-.chips{display:flex;gap:8px;margin:6px 0 12px;overflow-x:auto}
-.chip{border:0;border-radius:20px;padding:8px 14px;background:#2b1f6b;color:#c9bff5;font:inherit;font-size:13px;white-space:nowrap}
-.chip.on{background:#ffd166;color:#1b1245;font-weight:bold}
-.card{background:#fff;color:#1b1245;border-radius:20px;overflow:hidden;margin-bottom:14px;display:block;width:100%;border:0;text-align:right;font-family:inherit;padding:0}
-.art{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
-.art.big{height:230px;font-size:96px}
-.tag{position:absolute;top:10px;right:10px;background:#ffffffd9;color:#1b1245;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:bold}
-.cb{padding:12px 14px}.cb b{font-size:17px;display:block}
-.price{color:#6a3df0;font-weight:bold;font-size:18px;margin:4px 0}.price small{font-weight:normal;color:#7a7399;font-size:12px}
-.sp{display:flex;gap:12px;color:#5b5486;font-size:13px;flex-wrap:wrap}
-.det{background:#fff;color:#1b1245;border-radius:20px;padding:16px;margin-top:12px}
-.det h2{margin:0 0 4px;font-size:21px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.g{background:#f1edff;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:#5b5486}.g b{display:block;font-size:16px;color:#1b1245;margin-top:2px}
-.det p{line-height:1.9;font-size:15px;color:#3a3463}
-ul{padding:0 18px 0 0;line-height:2;color:#3a3463;font-size:15px}
-.wa{position:sticky;bottom:12px;display:block;text-align:center;text-decoration:none;background:#25d366;color:#fff;font-weight:bold;font-size:18px;padding:15px;border-radius:16px;margin-top:14px;box-shadow:0 4px 14px #0007}
-.empty{text-align:center;color:#c9bff5;padding:30px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#140d38;color:#fff;min-height:100vh}
+main{max-width:560px;margin:auto;padding:0 12px 90px}
+.nav{position:sticky;top:0;z-index:9;background:#140d38ee;backdrop-filter:blur(8px);padding:10px 12px;max-width:560px;margin:auto}
+.bar{display:flex;align-items:center;gap:8px;background:#221856;border-radius:16px;padding:8px 10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:16px;flex:1}
+.logo i{font-style:normal;background:#7c4dff;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#ffd166}
+.back{border:0;background:#33257a;color:#fff;width:34px;height:34px;border-radius:10px;font-size:18px}
+.links{display:flex;gap:14px;font-size:12px;color:#b9aee8;padding:8px 6px 0;overflow-x:auto}.links a{color:#b9aee8;text-decoration:none;white-space:nowrap}.links a.on{color:#ffd166;font-weight:bold}
+.hero{border-radius:22px;padding:20px 18px;margin:10px 0 14px;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.hero h2{margin:0 0 8px;font-size:26px;max-width:70%}.hero p{margin:0 0 12px;font-size:14px;color:#efe9ff;max-width:68%;line-height:1.7}
+.hero .big{position:absolute;left:10px;bottom:-6px;font-size:110px;opacity:.95;filter:drop-shadow(0 6px 10px #0005)}
+.pill{display:inline-block;background:#ffd166;color:#2a1c6e;font-weight:bold;font-size:13px;border-radius:20px;padding:7px 14px;align-self:flex-start}
+.sec{font-size:17px;font-weight:bold;margin:18px 4px 10px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.area{border:0;border-radius:20px;color:#fff;padding:0;text-align:right;font-family:inherit;overflow:hidden;background:#221856}
+.area:first-child{grid-column:1/3}
+.area .ia{height:96px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.area div.tx{padding:10px 12px}.area b{font-size:16px;display:block}.area span{font-size:12px;color:#b9aee8}
+.chips{display:flex;gap:8px;margin:4px 0 12px;overflow-x:auto}
+.chip{border:0;border-radius:20px;padding:8px 14px;background:#221856;color:#b9aee8;font:inherit;font-size:13px;white-space:nowrap}
+.chip.on{background:#ffd166;color:#2a1c6e;font-weight:bold}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{background:#221856;border-radius:18px;overflow:hidden;text-align:right;border:0;padding:0;color:#fff;font-family:inherit;display:flex;flex-direction:column}
+.art{height:110px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.badge{position:absolute;top:8px;right:8px;background:#fff;color:#1b1245;border-radius:14px;padding:3px 9px;font-size:11px;font-weight:bold}
+.badge.g{background:#e3fff0;color:#0b7a43}
+.pb{padding:10px;flex:1;display:flex;flex-direction:column;gap:4px}.pb b{font-size:14px;line-height:1.5}
+.pr{color:#ffd166;font-weight:bold;font-size:16px}.pr small{font-size:11px;color:#b9aee8;font-weight:normal}
+.sp{font-size:11px;color:#b9aee8}
+.go{margin-top:6px;background:#22c55e;color:#fff;border-radius:10px;padding:7px;text-align:center;font-size:13px;font-weight:bold}
+.dh{border-radius:22px;height:260px;margin-top:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:120px;overflow:hidden}
+.dh .badge{font-size:12px}.dh .badge.l{right:auto;left:10px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#fff6}.dots i:first-child{background:#fff}
+.thumbs{display:flex;gap:8px;margin:10px 0}.thumbs div{flex:1;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;opacity:.85}
+.panel{background:#221856;border-radius:20px;padding:16px;margin-top:10px}
+.panel h2{margin:0 0 6px;font-size:21px;line-height:1.5}
+.big-price{color:#ffd166;font-size:26px;font-weight:bold}.big-price small{font-size:13px;color:#b9aee8;font-weight:normal}
+.loc{font-size:13px;color:#b9aee8;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.g{background:#2d2073;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:#b9aee8}.g b{display:block;font-size:16px;color:#fff;margin-top:3px}
+.panel p{line-height:1.9;font-size:14px;color:#dcd5f7;margin:12px 0 0}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.feats span{background:#2d2073;border-radius:20px;padding:7px 12px;font-size:13px}.feats span:before{content:'✓ ';color:#22c55e}
+.stat{display:flex;justify-content:space-between;align-items:center;background:#0f3b36;color:#5ee7a8;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;font-weight:bold}
+.wa{position:sticky;bottom:12px;display:block;text-align:center;text-decoration:none;background:#22c55e;color:#fff;font-weight:bold;font-size:18px;padding:15px;border-radius:16px;margin-top:14px;box-shadow:0 6px 18px #0009}
+.empty{text-align:center;color:#b9aee8;padding:30px}
 .note{text-align:center;color:#8f84c9;font-size:12px;margin-top:18px}
 </style></head><body>
-<div class="top"><button class="back" id="back" style="display:none">→</button><h1 id="ttl">وحدات للإيجار</h1></div>
+<div class="nav"><div class="bar"><button class="back" id="back" style="display:none">→</button><div class="logo"><i>★</i><span id="lg">وحدات للإيجار</span></div></div><div class="links" id="links"></div></div>
 <main id="app"></main>
 <script>
 const PH='201133846990';
@@ -55,24 +70,33 @@ const U=[
 {id:7,a:'capital',t:'شقة في الحي السكني R7',ty:'شقة',p:'14,000',per:'ج.م / شهر',m:'عقد سنة',b:2,h:2,s:110,fl:'خامس',f:0,c:['#29b6f6','#0277bd'],e:'🏢',ft:['كمبوند متكامل الخدمات','جراج','تشطيب كامل'],d:'شقة حديثة قريبة من الأبراج والحي الحكومي. (بيانات تجريبية)'},
 {id:8,a:'capital',t:'استوديو مفروش - الأبراج',ty:'استوديو',p:'12,000',per:'ج.م / شهر',m:'عقد 6 شهور',b:1,h:1,s:55,fl:'عاشر',f:1,c:['#26a69a','#00695c'],e:'🌆',ft:['مفروش بالكامل','قريب من الحي الحكومي','مناسب لموظف أو موظفة'],d:'استوديو مفروش في برج حديث. (بيانات تجريبية)'},
 {id:9,a:'capital',t:'شقة 3 غرف - جاردن سيتي الجديدة',ty:'شقة',p:'22,000',per:'ج.م / شهر',m:'عقد سنة',b:3,h:2,s:150,fl:'سابع',f:1,c:['#ff7043','#d84315'],e:'✨',ft:['مفروشة','بلكونتين','حمام سباحة بالكمبوند'],d:'شقة واسعة ومفروشة في كمبوند هادي. (بيانات تجريبية)'}];
-const app=document.getElementById('app'),ttl=document.getElementById('ttl'),bk=document.getElementById('back');
+
+const app=document.getElementById('app'),bk=document.getElementById('back'),lk=document.getElementById('links'),lg=document.getElementById('lg');
 let flt='all';
 const bg=u=>`background:linear-gradient(135deg,${u.c[0]},${u.c[1]})`;
-function card(u){return `<button class="card" data-u="${u.id}"><div class="art" style="${bg(u)}">${u.e}<span class="tag">${u.ty}${u.f?' • مفروش':''}</span></div><div class="cb"><b>${u.t}</b><div class="price">${u.p} <small>${u.per}</small></div><div class="sp"><span>🛏 ${u.b} غرف</span><span>🚿 ${u.h} حمام</span><span>📐 ${u.s} م²</span></div></div></button>`}
+const ab=k=>{const u=U.find(x=>x.a==k);return `background:linear-gradient(135deg,${u.c[0]},${u.c[1]})`};
+function pc(u){return `<button class="pc" data-u="${u.id}"><div class="art" style="${bg(u)}">${u.e}<span class="badge${u.f?' g':''}">${u.ty}${u.f?' • مفروش':''}</span></div><div class="pb"><b>${u.t}</b><div class="pr">${u.p} <small>${u.per}</small></div><div class="sp">🛏 ${u.b} • 🚿 ${u.h} • 📐 ${u.s} م²</div><div class="go">شوف التفاصيل</div></div></button>`}
+function nav(k){lk.innerHTML=`<a href="#/" class="${k=='h'?'on':''}">الرئيسية</a>`+Object.keys(A).map(x=>`<a href="#/area/${x}" class="${k==x?'on':''}">${A[x].n}</a>`).join('')+`<a href="https://wa.me/${PH}">تواصل</a>`}
 function route(){
- const h=location.hash.replace('#/','').split('/');window.scrollTo(0,0);
- if(h[0]=='area'&&A[h[1]]){const a=A[h[1]];ttl.textContent=a.n;bk.style.display='block';
-  let L=U.filter(u=>u.a==h[1]);if(flt=='f')L=L.filter(u=>u.f);if(flt=='n')L=L.filter(u=>!u.f);
-  app.innerHTML=`<div class="chips"><button class="chip ${flt=='all'?'on':''}" data-f="all">الكل</button><button class="chip ${flt=='f'?'on':''}" data-f="f">مفروش</button><button class="chip ${flt=='n'?'on':''}" data-f="n">غير مفروش</button></div>`+(L.length?L.map(card).join(''):'<div class="empty">مفيش وحدات بالشكل ده دلوقتي</div>');return}
- if(h[0]=='unit'){const u=U.find(x=>x.id==h[1]);if(u){ttl.textContent='تفاصيل الوحدة';bk.style.display='block';
+ const h=location.hash.replace('#/','').split('/');window.scrollTo(0,0);bk.style.display='block';
+ if(h[0]=='area'&&A[h[1]]){const a=A[h[1]];nav(h[1]);
+  let L=U.filter(u=>u.a==h[1]);const n=L.length;if(flt=='f')L=L.filter(u=>u.f);if(flt=='n')L=L.filter(u=>!u.f);
+  app.innerHTML=`<div class="hero" style="${ab(h[1])}"><h2>إيجار في ${a.n}</h2><p>${a.d}</p><span class="pill">${n} وحدات متاحة</span><div class="big">${a.ic}</div></div>
+  <div class="chips"><button class="chip ${flt=='all'?'on':''}" data-f="all">الكل</button><button class="chip ${flt=='f'?'on':''}" data-f="f">مفروش</button><button class="chip ${flt=='n'?'on':''}" data-f="n">غير مفروش</button></div>`+(L.length?`<div class="pg">${L.map(pc).join('')}</div>`:'<div class="empty">مفيش وحدات بالشكل ده دلوقتي</div>');return}
+ if(h[0]=='unit'){const u=U.find(x=>x.id==h[1]);if(u){nav(u.a);
   const msg=encodeURIComponent(`مرحبًا، أنا مهتم بالوحدة: ${u.t} (${u.p} ${u.per}). ممكن تفاصيل أكتر؟`);
-  app.innerHTML=`<div class="art big" style="${bg(u)};border-radius:20px">${u.e}<span class="tag">${u.ty}${u.f?' • مفروش':''}</span></div>
-  <div class="det"><h2>${u.t}</h2><div class="price" style="font-size:22px">${u.p} <small>${u.per}</small></div><div style="font-size:13px;color:#7a7399">📍 ${A[u.a].n} • ${u.m}</div>
-  <div class="grid"><div class="g">غرف النوم<b>${u.b}</b></div><div class="g">الحمامات<b>${u.h}</b></div><div class="g">المساحة<b>${u.s} م²</b></div><div class="g">الدور<b>${u.fl}</b></div><div class="g">النوع<b>${u.ty}</b></div><div class="g">الفرش<b>${u.f?'مفروش':'بدون'}</b></div></div>
-  <p>${u.d}</p><b>المميزات</b><ul>${u.ft.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  <a class="wa" href="https://wa.me/${PH}?text=${msg}">💬 كلمنا على واتساب</a>`;return}}
- ttl.textContent='وحدات للإيجار';bk.style.display='none';
- app.innerHTML=`<div class="hero"><h2>دوّر على وحدتك 🔑</h2><p>اختار المنطقة وشوف الوحدات المتاحة للإيجار، وكلمنا واتساب على طول.</p></div><div class="areas">`+Object.keys(A).map(k=>`<button class="area" data-a="${k}"><div class="ic">${A[k].ic}</div><div><b>${A[k].n}</b><span>${A[k].d} • ${U.filter(u=>u.a==k).length} وحدات</span></div><span class="ar">‹</span></button>`).join('')+`</div><div class="note">الوحدات والأسعار تجريبية للعرض فقط</div>`;
+  const sim=U.filter(x=>x.a==u.a&&x.id!=u.id);
+  app.innerHTML=`<div class="dh" style="${bg(u)}">${u.e}<span class="badge">${u.ty}${u.f?' • مفروش':''}</span><span class="badge g l">متاحة للإيجار</span><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="thumbs"><div style="${bg(u)}">${u.e}</div><div style="${bg(u)};filter:hue-rotate(40deg)">🛋️</div><div style="${bg(u)};filter:hue-rotate(80deg)">🍳</div><div style="${bg(u)};filter:hue-rotate(120deg)">🛏️</div></div>
+  <div class="panel"><h2>${u.t}</h2><div class="big-price">${u.p} <small>${u.per}</small></div><div class="loc">📍 ${A[u.a].n} • ${u.m}</div>
+  <div class="grid"><div class="g">🛏 غرف النوم<b>${u.b}</b></div><div class="g">🚿 الحمامات<b>${u.h}</b></div><div class="g">📐 المساحة<b>${u.s} م²</b></div><div class="g">🏢 الدور<b>${u.fl}</b></div><div class="g">🏠 النوع<b>${u.ty}</b></div><div class="g">🛋 الفرش<b>${u.f?'مفروش':'بدون'}</b></div></div>
+  <p>${u.d}</p><div class="sec" style="margin:16px 0 0">المميزات</div><div class="feats">${u.ft.map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="stat"><span>📈 طلب عالي على المنطقة</span><span>رد سريع على واتساب</span></div></div>
+  <a class="wa" href="https://wa.me/${PH}?text=${msg}">💬 احجز / استفسر على واتساب</a>
+  ${sim.length?`<div class="sec">وحدات تانية في ${A[u.a].n}</div><div class="pg">${sim.map(pc).join('')}</div>`:''}`;return}}
+ bk.style.display='none';nav('h');
+ app.innerHTML=`<div class="hero" style="background:linear-gradient(135deg,#7c4dff,#4b2fd1)"><h2>دوّر على وحدتك 🔑</h2><p>وحدات للإيجار في أحسن المناطق، وكلمنا واتساب على طول.</p><span class="pill">وحدات جديدة كل أسبوع</span><div class="big">🏘️</div></div>
+ <div class="sec">اختار المنطقة</div><div class="areas">`+Object.keys(A).map(k=>`<button class="area" data-a="${k}"><div class="ia" style="${ab(k)}">${A[k].ic}</div><div class="tx"><b>${A[k].n}</b><span>${U.filter(u=>u.a==k).length} وحدات • ${A[k].d}</span></div></button>`).join('')+`</div><div class="note">الوحدات والأسعار تجريبية للعرض فقط</div>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-u],[data-f]');if(!t)return;
  if(t.dataset.a){flt='all';location.hash='#/area/'+t.dataset.a}
