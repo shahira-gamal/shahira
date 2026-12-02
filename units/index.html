@@ -32,7 +32,7 @@ const m=document.getElementById('m'),t=document.getElementById('t'),bk=document.
 let ty='all';
 const areas=()=>{const c={};U.forEach(u=>c[u[0]]=(c[u[0]]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>[k,c[k]])};
 function ar(u){let s=u[4]||'-';if(u[5]&&u[5]!='0')s+=' + جاردن '+u[5];if(u[6]&&u[6]!='0')s+=' + روف '+u[6];return s}
-function ph(u){if(!u[12])return '<div class="np">مفيش صور</div>';const L='https://drive.google.com/drive/folders/'+u[12];if(!u[14])return `<a class="pb" href="${L}" target="_blank">📷 الصور</a>`;return `<a href="${L}" target="_blank"><img class="pi" loading="lazy" src="https://drive.google.com/thumbnail?id=${u[13]}&sz=w600"></a><a class="pb" href="${L}" target="_blank">📷 كل الصور (${u[14]})</a>`}
+function ph(u){if(!u[12])return '<div class="np">مفيش صور</div>';const L='https://drive.google.com/drive/folders/'+u[12];if(!u[14])return `<a class="pb" href="${L}" target="_blank">📷 الصور</a>`;return `<a href="${L}" target="_blank"><img class="pi" referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/d/${u[13]}=w600" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'https://drive.google.com/thumbnail?id=${u[13]}&sz=w600\'}else{this.style.display=\'none\'}"></a><a class="pb" href="${L}" target="_blank">📷 كل الصور (${u[14]})</a>`}
 function card(u){return `<div class="card"><div class="pr">${u[11]||'-'}</div><div class="cd">${u[2]}</div><div class="dv">${u[3]||'-'}</div><div class="ln"><b>النوع:</b> ${u[9]}</div><div class="ln"><b>المساحة:</b> ${ar(u)}</div><div class="ln"><b>غرف:</b> ${u[7]||'-'} &nbsp; <b>التشطيب:</b> ${u[8]||'-'}</div>${ph(u)}</div>`}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1)).split('/');window.scrollTo(0,0);
