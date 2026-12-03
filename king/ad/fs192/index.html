@@ -64,31 +64,3 @@ fr.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY;down=tru
 fr.addEventListener("pointerup",function(e){if(!down)return;down=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?cur+1:cur-1)}});
 fr.addEventListener("pointercancel",function(){down=false});
 </script></body></html>
-<div class="price">الايجار <b>70,000</b> جنيه شهريًا</div>
-<a class="wa" href="https://wa.me/201133846990?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%A8%D9%86%D8%AA%D9%87%D8%A7%D9%88%D8%B3%20FS-192M%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A7%D8%B3%D9%85"><span>ابعتلي على واتساب</span><em>01133846990</em></a>
-</div>
-<script src="ph1.js"></script>
-<script>
-var N=12,a=document.getElementById("a"),nums=document.getElementById("nums"),cur=0,tk=0,B=[];
-for(var i=0;i<N;i++){(function(i){var b=document.createElement("button");b.textContent=i+1;b.onclick=function(){go(i)};nums.appendChild(b);B.push(b)})(i)}
-B[0].className="on";
-function setImg(i,t){
- if(t!==tk)return;
- var d=window.PH&&PH[i+1];
- if(!d){setTimeout(function(){setImg(i,t)},120);return}
- a.classList.add("o");
- setTimeout(function(){if(t!==tk)return;a.src=d;a.classList.remove("o")},150);
-}
-function go(i){
- if(i<0||i>=N||i===cur)return;
- cur=i;var t=++tk;
- for(var k=0;k<N;k++)B[k].className=k===i?"on":"";
- setImg(i,t);
-}
-if(window.PH&&PH[1])a.src=PH[1];
-["ph2.js","ph3.js","ph4.js","ph5.js"].forEach(function(f,k){setTimeout(function(){var s=document.createElement("script");s.src=f;document.body.appendChild(s)},400+k*500)});
-  
-var sx=0,sy=0,fr=document.getElementById("fr");
-fr.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-fr.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?cur+1:cur-1)}},{passive:true});
-</script></body></html>
