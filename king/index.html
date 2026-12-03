@@ -74,7 +74,7 @@ const fmt=n=>n.toLocaleString('en-US');
 const pr=u=>u.price?(u.usd?'$'+fmt(u.price):fmt(u.price)+' ج.م'):'اتصلي للسعر';
 const F={grp:'',q:'',type:'',area:'',beds:'',price:'',fin:''};
 const uniq=k=>[...new Set(U.map(u=>u[k]))];
-const GR={a:['شقق ودوبلكس',['شقة','دوبلكس','بنتهاوس']],v:['فيلات وتاون هاوس',['فيلا','فيلا مستقلة','توين هاوس','تاون هاوس']],c:['شاليهات',['شاليه']],o:['مكاتب وعيادات',['مكتب إداري','عيادة']]};
+const GR={a:['شقق',['شقة']],d:['دوبلكس',['دوبلكس']],p:['بنتهاوس',['بنتهاوس']],v:['فيلات وتاون هاوس',['فيلا','فيلا مستقلة','توين هاوس','تاون هاوس']],c:['شاليهات',['شاليه']],o:['مكاتب وعيادات',['مكتب إداري','عيادة']]};
 const BASE='https://shahira-gamal.github.io/shahira/king/';
 const PR=[['','الكل'],['a','لحد 30 ألف'],['b','30 - 50 ألف'],['c','أكتر من 50 ألف']];
 const BD=[['','الكل'],['1','1-2'],['3','3'],['4','4+']];
@@ -135,6 +135,7 @@ function landing(){
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{for(const k in F)F[k]='';F.area=b.dataset.a;ao=false;location.hash='#/l'});
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{for(const k in F)F[k]='';F.grp=b.dataset.g;ao=false;location.hash='#/l'});
  all.onclick=()=>{for(const k in F)F[k]='';ao=true;location.hash='#/l'}}
+
 
  
 function route(){const h=location.hash.split('/');if(h[1]=='u'){gi=0;scrollTo(0,0);detail(decodeURIComponent(h[2]))}else if(h[1]=='l'){scrollTo(0,0);home()}else{scrollTo(0,0);home()}}
